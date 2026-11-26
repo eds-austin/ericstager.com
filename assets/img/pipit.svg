@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Pipit "Tick": a checkmark whose long stroke runs up to a bird's head; green legs and perch. -->
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#1B222C" stroke="#3A4555"/>
+  <path d="M29 44 L28 52 M34 44.5 V52 M22 53 H42" fill="none" stroke="#2FBF71" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M11 25 L24 40 C29 46 39 45 43 36 L46 27" fill="none" stroke="#4C9AFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47.5" cy="22" r="6.5" fill="#4C9AFF"/>
+  <path d="M53 19.5 L59 22 L53 24.5 Z" fill="#4C9AFF"/>
+  <circle cx="49.5" cy="20.5" r="1.5" fill="#1B222C"/>
+</svg>
