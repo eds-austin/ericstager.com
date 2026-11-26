@@ -144,7 +144,7 @@ code { font-size: var(--size-small); }
 
 /* ------------------------------------------------------------------ home hero */
 .hero { padding: 88px 0 var(--section-gap); }
-.hero h1 { font-size: var(--size-wordmark); letter-spacing: -0.02em; line-height: 1.1; max-width: 760px; margin-top: var(--s3); }
+.hero h1 { font-size: var(--size-wordmark); letter-spacing: -0.02em; line-height: 1.1; max-width: 760px; margin-top: var(--s3); text-wrap: balance; }
 .hero .lede { font-size: var(--size-title); line-height: 1.5; color: var(--text-muted); max-width: 680px; margin-top: var(--s5); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s8); }
 
