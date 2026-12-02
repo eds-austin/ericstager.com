@@ -200,6 +200,7 @@ figcaption { margin-top: var(--s2); font-size: var(--size-small); color: var(--t
 .feature { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s2); }
 
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.shots .wide { grid-column: 1 / -1; }
 
 /* download */
 .downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
