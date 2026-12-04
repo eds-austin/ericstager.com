@@ -8,6 +8,7 @@ index.html              home page
 trailhead/index.html    one folder per app, so the address is ericstager.com/trailhead/
 discproof/index.html
 pipit/index.html
+trailhead/guide/        Trailhead's user manual, one self-contained page built in the Trailhead repo
 assets/site.css         all styling; the design tokens (colours, sizes, spacing) are at the top
 assets/img/             app logos (SVG) and screenshots (WebP)
 assets/fonts/           Inter and JetBrains Mono (SIL Open Font License)
@@ -17,7 +18,7 @@ CNAME                   tells GitHub Pages to serve the site at ericstager.com
 ## Preview on your computer
 
 ```bash
-cd ~/Projects/ericstager.com
+cd ericstager.com          # this folder
 python3 -m http.server 8000
 ```
 
@@ -32,6 +33,8 @@ like the real site through the little server.)
   same tokens as the apps' design system.
 - Screenshots: put a new image in `assets/img/` and change the `src="…"` that points to it.
   To convert a PNG: `magick shot.png -quality 88 assets/img/shot.webp`.
+- Trailhead's user guide: in the Trailhead repo run `uv run python tools/build_manual.py`, then copy
+  `build/trailhead-manual.html` over `trailhead/guide/index.html`.
 - When an app has a release, replace its "Coming soon" download card with a link to the release
   (for example `https://github.com/DiscProof/discproof/releases/latest`).
 
