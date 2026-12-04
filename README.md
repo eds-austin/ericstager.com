@@ -12,6 +12,7 @@ trailhead/guide/        Trailhead's user manual, one self-contained page built i
 assets/site.css         all styling; the design tokens (colours, sizes, spacing) are at the top
 assets/img/             app logos (SVG) and screenshots (WebP)
 assets/fonts/           Inter and JetBrains Mono (SIL Open Font License)
+tools/install_guide.py  copies in Trailhead's manual and adds a link back to the site
 CNAME                   tells GitHub Pages to serve the site at ericstager.com
 ```
 
@@ -33,8 +34,9 @@ like the real site through the little server.)
   same tokens as the apps' design system.
 - Screenshots: put a new image in `assets/img/` and change the `src="…"` that points to it.
   To convert a PNG: `magick shot.png -quality 88 assets/img/shot.webp`.
-- Trailhead's user guide: in the Trailhead repo run `uv run python tools/build_manual.py`, then copy
-  `build/trailhead-manual.html` over `trailhead/guide/index.html`.
+- Trailhead's user guide: in the Trailhead repo run `uv run python tools/build_manual.py`, then here run
+  `python3 tools/install_guide.py ~/Projects/trailhead/build/trailhead-manual.html`. It copies the manual in
+  and adds the "Trailhead website" link at the top of its contents.
 - When an app has a release, replace its "Coming soon" download card with a link to the release
   (for example `https://github.com/DiscProof/discproof/releases/latest`).
 
