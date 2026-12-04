@@ -51,3 +51,8 @@ like the real site through the little server.)
    then tick "Enforce HTTPS".
 
 After that, every push to `main` updates the live site within a minute or two.
+
+## License
+
+The code (HTML, CSS, scripts) is MIT; the page text and screenshots are all rights reserved. Fonts,
+icons, the app logos and the Trailhead guide keep their own licenses. Details in [LICENSE](LICENSE).

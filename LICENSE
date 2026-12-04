@@ -1,0 +1,45 @@
+This repository holds the website at https://ericstager.com. Its parts are licensed differently.
+
+1. Code: MIT License
+
+The HTML structure, CSS (assets/site.css) and scripts (tools/) are licensed under the MIT License:
+
+Copyright (c) 2026 Eric Stager
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. Content: all rights reserved
+
+Copyright (c) 2026 Eric Stager. All rights reserved.
+
+The written content of the pages and the screenshots in assets/img/*.webp are not covered by the MIT
+License above. You may link to the pages and quote short passages with credit; any other reuse needs
+permission.
+
+Two exceptions are licensed through the apps' own source repositories rather than here:
+
+- The Trailhead user guide (trailhead/guide/) is part of Trailhead and is licensed with it under the
+  GNU General Public License v3.0 or later: https://github.com/eds-austin/trailhead
+- The app logos (assets/img/*.svg) are the apps' icons, licensed with each app: Trailhead and DiscProof
+  under GPL-3.0, Pipit under Apache-2.0. The names Trailhead, DiscProof and Pipit and their logos
+  identify those projects; please don't use them in a way that suggests a different project is them
+  or is endorsed by them.
+
+3. Third-party files
+
+- Inter and JetBrains Mono (assets/fonts/): SIL Open Font License 1.1, see assets/fonts/Inter-OFL.txt and
+  assets/fonts/JetBrainsMono-OFL.txt.
+- Lucide icons, inlined as SVG in the pages: ISC License, see assets/LICENSE-lucide.txt.
