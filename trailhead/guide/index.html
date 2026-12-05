@@ -119,6 +119,7 @@ footer { max-width: 820px; margin: 0 auto; color: #5D6876; font-size: 11px; }
 <li class="h2"><a href="#c1-when-a-milestone-counts-and-when-a-stop-is-hit">When a milestone counts, and when a stop is hit</a></li>
 <li class="h2"><a href="#c1-short-trades">Short trades</a></li>
 <li class="h2"><a href="#c1-suggestions-not-orders">Suggestions, not orders</a></li>
+<li class="h2"><a href="#c1-further-reading">Further reading</a></li>
 <li class="h1"><a href="#c2">2. Getting set up</a></li>
 <li class="h2"><a href="#c2-portfolios">Portfolios</a></li>
 <li class="h2"><a href="#c2-prices">Prices</a></li>
@@ -156,6 +157,7 @@ footer { max-width: 820px; margin: 0 auto; color: #5D6876; font-size: 11px; }
 <li class="h2"><a href="#c8-where-your-data-lives">Where your data lives</a></li>
 <li class="h2"><a href="#c8-automatic-backups">Automatic backups</a></li>
 <li class="h2"><a href="#c8-restore-a-backup">Restore a backup</a></li>
+<li class="h2"><a href="#c8-keep-someone-else-s-portfolios-separate">Keep someone else&#x27;s portfolios separate</a></li>
 <li class="h2"><a href="#c8-move-a-portfolio-with-json">Move a portfolio with JSON</a></li>
 <li class="h2"><a href="#c8-export-a-table">Export a table</a></li>
 <li class="h2"><a href="#c8-import-from-a-spreadsheet">Import from a spreadsheet</a></li>
@@ -423,6 +425,15 @@ detail pane, and as an alert in the app's bell; you can also have alerts sent as
 confirm the stop you actually set. If you deviate from the plan, sell fewer shares or skip a step, Trailhead keeps
 going from what you recorded and shows how far you are from the ladder.</p>
 <p>Chapter 2 sets up your portfolios and prices. Chapter 3 takes a trade through these steps in the app.</p>
+<h2 id="c1-further-reading">Further reading</h2>
+<ul>
+<li>Van K. Tharp, <em>Trade Your Way to Financial Freedom</em>. The book that made R multiples, expectancy and position sizing
+widely known.</li>
+<li>Van K. Tharp, <em>Super Trader</em>. Builds on the first book: position sizing to meet your objectives, system quality and
+the trader's own psychology.</li>
+<li>Joe Rabil, <em>Advanced Trend and Momentum Trading</em>. A video course available at
+<a href="https://rsr-trading-course.teachable.com/p/all-the-courses">https://rsr-trading-course.teachable.com/p/all-the-courses</a>.</li>
+</ul>
 </section>
 <section class="chapter"><h1 id="c2">2. Getting set up</h1>
 <p>Before you record a trade, Trailhead needs two things: at least one portfolio to put it in, and prices to measure it
@@ -1445,18 +1456,23 @@ fetches prices under the new name.</p>
 <p>Chapter 8 covers keeping all of this safe: backups, restore, and moving your data in and out of Trailhead.</p>
 </section>
 <section class="chapter"><h1 id="c8">8. Keeping your data safe</h1>
-<p>Everything you enter in Trailhead lives in one file on your computer. Nothing is stored online, which means nobody
+<p>Everything you enter in Trailhead lives in a file on your computer. Nothing is stored online, which means nobody
 else has your trading history, and also that nobody else can recover it for you. This chapter covers backups,
-restoring, and moving data in and out of Trailhead.</p>
+restoring, keeping someone else's portfolios separate from yours, and moving data in and out of Trailhead.</p>
 <h2 id="c8-where-your-data-lives">Where your data lives</h2>
 <p>Trailhead keeps all of your portfolios, trades, settings and downloaded prices in one database file. On Linux it's:</p>
 <pre><code class="language-text">~/.local/share/Trailhead/portfolio.db
 </code></pre>
 <p>You don't need to open it or know its format. Back it up, and you've backed up everything.</p>
+<p>Each profile you add (see &quot;Keep someone else's portfolios separate&quot;, below) has a database of its own, in a
+<code>profiles</code> folder next to this one.</p>
 <h2 id="c8-automatic-backups">Automatic backups</h2>
 <p>Trailhead backs up the database once a day while it's running, and again every time you close it. Backups go to
 <strong>Trailhead Backups</strong> in your Documents folder, one dated file each, and Trailhead keeps the newest 30.</p>
 <p>If the folder isn't available, for example because the NAS is offline, Trailhead skips the backup and tells you.</p>
+<p>Each profile backs up to its own folder: your first profile to <strong>Trailhead Backups</strong>, and each profile you add to a
+folder named after it inside that one, such as <strong>Trailhead Backups/Mom</strong>. The folder is a setting of the profile, so
+it stays put if you rename the profile.</p>
 <h3>Choose where backups go</h3>
 <p>A backup on the same disk as the database protects you from mistakes, not from a failed disk. Put backups somewhere
 that survives your computer, such as a NAS share or a folder your cloud storage syncs.</p>
@@ -1487,7 +1503,7 @@ rotation, choose <strong>File ▸ Backup as…</strong>.</p>
   <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
   <path d="M12 9v4" />
   <path d="M12 17h.01" />
-</svg><span>Warning</span></div><p>Restoring replaces all of your current data, not just one portfolio. Anything entered since the backup was made is
+</svg><span>Warning</span></div><p>Restoring replaces all of the open profile's data, not just one portfolio. Anything entered since the backup was made is
 gone from the app. Trailhead saves a safety copy of the current data first, in a <strong>pre-restore</strong> folder inside your
 backup folder, so you can go back if you restored the wrong file.</p>
 </aside>
@@ -1499,8 +1515,75 @@ trades it holds.</li>
 </ol>
 <p>A message confirms the restore and says where the safety copy is. A backup from an older version of Trailhead is
 upgraded as it's restored.</p>
+<h2 id="c8-keep-someone-else-s-portfolios-separate">Keep someone else's portfolios separate</h2>
+<p>If you also track someone else's investments, such as a parent's, give them a profile of their own. A profile is a
+separate set of portfolios with its own database, settings, alerts, Discord webhook and backups. Nothing is shared
+between profiles: their trades never appear on your Dashboard, in your open risk or in your alerts, and yours never
+appear in theirs.</p>
+<p>The window shows one profile at a time. Your name at the top right of the header, next to the bell, says which one
+is open and opens the profile menu.</p>
+<figure><img src="data:image/webp;base64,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" alt="The right end of the header with the profile menu open under the name Alex: the profiles Alex (ticked) and Mom, then Add profile…, Rename profile… and Remove a profile…" width="267" height="231" loading="lazy"><figcaption>The profile menu. The tick marks the open profile; choose another name to switch.</figcaption></figure>
+<h3>Add a profile</h3>
+<ol>
+<li>Click the profile name at the top right of the header. Until you name it, your own profile is called <strong>Me</strong>.</li>
+<li>Choose <strong>Add profile…</strong>.</li>
+<li>In <strong>Name</strong>, enter the person's name.</li>
+<li>The first time you add a profile, <strong>Your profile</strong> asks what to call yours. Enter your name, or leave it as Me.</li>
+<li>Click <strong>Add profile</strong>.</li>
+</ol>
+<p>Trailhead switches to the new profile, which has no portfolios yet. The window title now shows whose portfolios are
+open, for example &quot;Trailhead — Mom&quot;. Set the profile up as in Chapter 2.</p>
+<aside class="callout info"><div class="callout-head"><svg
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9A8CFF"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg><span>Note</span></div><p>A new profile starts with Trailhead's default settings. Your Discord webhook isn't copied, so the new profile's
+alerts only reach Discord after you enter a webhook in its <strong>Settings</strong> (Ctrl+,). Enter yours to get both
+profiles' alerts in the same channel.</p>
+</aside>
+<h3>Switch between profiles</h3>
+<p>Click the profile name at the top right and choose the profile. Trailhead saves the profile you're leaving and backs it
+up, then opens the other in the same window position. The next time you start Trailhead, it opens the
+profile you used last.</p>
+<h3>Rename or remove a profile</h3>
+<ul>
+<li>To rename the open profile, choose <strong>Rename profile…</strong> from the profile menu.</li>
+<li>To remove a profile, choose <strong>Remove a profile…</strong>, pick it in <strong>Profile</strong>, click <strong>Remove profile</strong>, and confirm.
+The open profile can't be removed: switch to another one first.</li>
+</ul>
+<aside class="callout warning"><div class="callout-head"><svg
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#E3B341"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</svg><span>Warning</span></div><p>Removing a profile deletes its portfolios, settings and alerts from Trailhead. A final backup is saved first, in a
+<strong>removed</strong> folder inside that profile's backup folder. To get the profile back, add a new profile and restore that
+backup into it.</p>
+</aside>
 <h2 id="c8-move-a-portfolio-with-json">Move a portfolio with JSON</h2>
-<p>To move one portfolio between computers, or share it, export it as JSON on one and import it on the other.</p>
+<p>To move one portfolio between computers or profiles, or share it, export it as JSON from one and import it into the
+other.</p>
 <h3>Export a portfolio</h3>
 <ol>
 <li>Open the portfolio.</li>
@@ -1637,6 +1720,8 @@ Export table CSV… · Import legacy spreadsheet CSV… · Quit</p>
 sidebar · Toggle detail pane · Alerts… · Dashboard</p>
 <p><strong>Data:</strong> Refresh prices · Pending dividends… · Stock splits… · Manual price… · Manual dividend…</p>
 <p><strong>Help:</strong> Keyboard shortcuts · About Trailhead</p>
+<p><strong>Profile</strong> (the name at the top right of the header): each profile · Add profile… · Rename profile… · Remove a
+profile…</p>
 <h3>Right-click menus</h3>
 <table>
 <thead>
@@ -2205,15 +2290,23 @@ SQN · P/L · Avg days (Chapter 4 describes each).</p>
 <tbody>
 <tr>
 <td><code>trailhead</code></td>
-<td>Starts Trailhead</td>
+<td>Starts Trailhead with the profile used last</td>
+</tr>
+<tr>
+<td><code>trailhead --profile NAME</code></td>
+<td>Starts Trailhead with that profile</td>
 </tr>
 <tr>
 <td><code>trailhead --db FILE</code></td>
-<td>Uses another database file, for example to try something on a copy</td>
+<td>Opens one database file directly, without profiles, for example to try something on a copy</td>
 </tr>
 <tr>
 <td><code>trailhead --check-alerts</code></td>
-<td>No window: refreshes prices, records new alerts, posts them to Discord, exits</td>
+<td>No window: refreshes prices, records new alerts, posts them to Discord, exits; does this for every profile, each to its own webhook</td>
+</tr>
+<tr>
+<td><code>trailhead --check-alerts --profile NAME</code></td>
+<td>The same, for that profile only</td>
 </tr>
 <tr>
 <td><code>trailhead --check-alerts --market-hours</code></td>
@@ -2249,16 +2342,28 @@ systemctl --user enable --now trailhead-alerts.timer
 </thead>
 <tbody>
 <tr>
-<td>Database</td>
+<td>Database (your first profile)</td>
 <td><code>~/.local/share/Trailhead/portfolio.db</code></td>
 </tr>
 <tr>
+<td>Databases of profiles you add</td>
+<td><code>~/.local/share/Trailhead/profiles/</code></td>
+</tr>
+<tr>
+<td>List of profiles</td>
+<td><code>~/.local/share/Trailhead/profiles.json</code></td>
+</tr>
+<tr>
 <td>Automatic backups</td>
-<td><code>~/Documents/Trailhead Backups/</code> (or the folder in Settings)</td>
+<td><code>~/Documents/Trailhead Backups/</code>, and a folder per added profile inside it (or the folder in that profile's Settings)</td>
 </tr>
 <tr>
 <td>Safety copies made before a restore</td>
-<td><code>pre-restore/</code> inside the backup folder</td>
+<td><code>pre-restore/</code> inside the profile's backup folder</td>
+</tr>
+<tr>
+<td>Final backup of a removed profile</td>
+<td><code>removed/</code> inside that profile's backup folder</td>
 </tr>
 </tbody>
 </table>
@@ -2376,6 +2481,10 @@ with a sell date and exit price becomes a buy and a sale of all its shares.</p>
 <tr>
 <td>True-up</td>
 <td>Checking a cash account's balance against the bank's and recording the difference</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>One person's separate set of portfolios, with its own database, settings, alerts and backups</td>
 </tr>
 </tbody>
 </table>
