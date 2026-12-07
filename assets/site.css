@@ -203,7 +203,7 @@ figcaption { margin-top: var(--s2); font-size: var(--size-small); color: var(--t
 .shots .wide { grid-column: 1 / -1; }
 
 /* download */
-.downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.downloads, .feedback { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
 .dl { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
 .dl .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 .dl h3 { display: flex; align-items: center; gap: var(--s2); }
@@ -228,7 +228,7 @@ pre .c { color: var(--text-faint); }
 
 /* ------------------------------------------------------------------ small screens */
 @media (max-width: 900px) {
-  .apps, .reasons, .features, .downloads { grid-template-columns: minmax(0, 1fr); }
+  .apps, .reasons, .features, .downloads, .feedback { grid-template-columns: minmax(0, 1fr); }
   .app-hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--s10); }
   .shots { grid-template-columns: minmax(0, 1fr); }
 }
