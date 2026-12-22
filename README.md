@@ -14,6 +14,7 @@ assets/site.css         all styling; the design tokens (colours, sizes, spacing)
 assets/img/             app logos (SVG) and screenshots (WebP)
 assets/fonts/           Inter and JetBrains Mono (SIL Open Font License)
 tools/install_guide.py  copies in an app's manual and adds a link back to the app's page
+tools/screenshots.py    saves pictures of the four main pages at desktop and phone size, in preview/
 CNAME                   tells GitHub Pages to serve the site at ericstager.com
 ```
 
