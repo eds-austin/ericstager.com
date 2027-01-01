@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screenshot the site's pages at desktop and phone size, to check a change before it's published.
 
-    tools/screenshots.py                 # the home page and the three app pages
+    tools/screenshots.py                 # the home page, app pages and download pages
     tools/screenshots.py home trailhead  # only these
 
 Saves preview/<page>-desktop.png and preview/<page>-phone.png (ignored by git). Needs Chromium.
@@ -16,7 +16,9 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 PREVIEW = SITE / "preview"
 PAGES = {"home": "index.html", "trailhead": "trailhead/index.html", "discproof": "discproof/index.html",
-         "pipit": "pipit/index.html"}
+         "pipit": "pipit/index.html",
+         "trailhead-download": "trailhead/download/index.html",
+         "discproof-download": "discproof/download/index.html"}
 SIZES = {"desktop": (1440, 4500), "phone": (390, 9000)}  # tall enough for the whole page
 BROWSERS = ("chromium-browser", "chromium", "google-chrome")
 

@@ -14,8 +14,9 @@ The public website for Trailhead, DiscProof and Pipit: plain HTML and one styles
 
 ## Making a change
 
-- **App version:** it's in two places, the badge on the app's page and the badge on its card in the home page.
-- **Header and footer:** they're copied into all four pages, so change all four.
+- **App version:** it's in three places: the badge on the app's page, the badge on its card in the home page, and the
+  download page (`<app>/download/`), which also has the release date, file links, sizes, checksums and update notes.
+- **Header and footer:** they're copied into the four main pages and the two download pages, so change all six.
 - **Colours and sizes:** use the tokens at the top of `assets/site.css`. They match the apps' design system.
 - **User guides** (`<app>/guide/`): edit and build them in the app's repo, then copy them in with
   `tools/install_guide.py`.

@@ -8,13 +8,15 @@ index.html              home page
 trailhead/index.html    one folder per app, so the address is ericstager.com/trailhead/
 discproof/index.html
 pipit/index.html
+trailhead/download/     each released app's download page: files, install steps, checksums, source
+discproof/download/
 trailhead/guide/        each app's user manual, one self-contained page built in the app's repo
 discproof/guide/
 assets/site.css         all styling; the design tokens (colours, sizes, spacing) are at the top
 assets/img/             app logos (SVG) and screenshots (WebP)
 assets/fonts/           Inter and JetBrains Mono (SIL Open Font License)
 tools/install_guide.py  copies in an app's manual and adds a link back to the app's page
-tools/screenshots.py    saves pictures of the four main pages at desktop and phone size, in preview/
+tools/screenshots.py    saves pictures of the main and download pages at desktop and phone size, in preview/
 CNAME                   tells GitHub Pages to serve the site at ericstager.com
 ```
 
@@ -39,8 +41,10 @@ like the real site through the little server.)
 - A user guide: build it in the app's repo with `tools/build_manual.py`, then here run, for example,
   `python3 tools/install_guide.py discproof ~/Projects/discproof/build/discproof-manual.html`. It copies the
   manual to `discproof/guide/` and adds a "DiscProof website" link at the top of its contents.
-- When an app has a release, replace its "Coming soon" download card with a link to the release
-  (for example `https://github.com/DiscProof/discproof/releases/latest`).
+- A new release: update the version, date, file links, sizes, checksums and update notes in `<app>/download/index.html`,
+  and the version badges on the app's page and the home page. Publish the release first: the links name its files.
+- An app's first release: copy another app's `download/` page, and replace the "Coming soon" card on its page with
+  cards that link there.
 
 ## Publish (GitHub Pages, free)
 
