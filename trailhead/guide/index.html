@@ -107,7 +107,7 @@ footer { max-width: 820px; margin: 0 auto; color: #5D6876; font-size: 11px; }
   <path d="M12 52 H24 V46 H36 V37 H46 V28" fill="none" stroke="#2FBF71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3.5"/>
   <path d="M12 46 L22 38 L28 41 L38 28 L43 31 L52 17" fill="none" stroke="#4C9AFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="52" cy="17" r="4.5" fill="#4C9AFF"/>
-</svg><div><b>Trailhead</b><small>User manual · 0.1.4</small></div></div>
+</svg><div><b>Trailhead</b><small>User manual · 0.1.6</small></div></div>
   <ol>
 <li class="h1"><a href="#c0">Preface</a></li>
 <li class="h1"><a href="#c1">1. R-multiple Trading</a></li>
@@ -1583,7 +1583,7 @@ restoring, keeping someone else's portfolios separate from yours, and moving dat
 </tr>
 <tr>
 <td>The Linux Flatpak</td>
-<td><code>~/.var/app/io.github.eds_austin.Trailhead/data/Trailhead/portfolio.db</code></td>
+<td><code>~/.var/app/com.ericstager.Trailhead/data/Trailhead/portfolio.db</code></td>
 </tr>
 <tr>
 <td>Linux, from the source code</td>
@@ -2448,7 +2448,7 @@ SQN · P/L · Avg days (Chapter 4 describes each).</p>
 </tr>
 <tr>
 <td>The Linux Flatpak</td>
-<td><code>flatpak run io.github.eds_austin.Trailhead</code></td>
+<td><code>flatpak run com.ericstager.Trailhead</code></td>
 </tr>
 <tr>
 <td>Linux, from the source code</td>
@@ -2547,12 +2547,12 @@ nothing outside market hours, whatever your time zone.</p>
 <li>
 <p>Paste this and press Return:</p>
 <pre><code class="language-bash">mkdir -p ~/Library/LaunchAgents
-cat &gt; ~/Library/LaunchAgents/io.github.eds_austin.Trailhead.alerts.plist &lt;&lt;EOF
+cat &gt; ~/Library/LaunchAgents/com.ericstager.Trailhead.alerts.plist &lt;&lt;EOF
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
 &lt;plist version=&quot;1.0&quot;&gt;
 &lt;dict&gt;
-  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;io.github.eds_austin.Trailhead.alerts&lt;/string&gt;
+  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;com.ericstager.Trailhead.alerts&lt;/string&gt;
   &lt;key&gt;ProgramArguments&lt;/key&gt;
   &lt;array&gt;
     &lt;string&gt;/Applications/Trailhead.app/Contents/MacOS/Trailhead&lt;/string&gt;
@@ -2565,7 +2565,7 @@ cat &gt; ~/Library/LaunchAgents/io.github.eds_austin.Trailhead.alerts.plist &lt;
 &lt;/dict&gt;
 &lt;/plist&gt;
 EOF
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.github.eds_austin.Trailhead.alerts.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ericstager.Trailhead.alerts.plist
 </code></pre>
 </li>
 </ol>
@@ -2575,8 +2575,8 @@ asleep it doesn't run; it catches up once when the Mac wakes.</p>
 <pre><code class="language-bash">tail ~/Library/Logs/&quot;Trailhead alerts.log&quot;
 </code></pre>
 <p>To stop it:</p>
-<pre><code class="language-bash">launchctl bootout gui/$(id -u)/io.github.eds_austin.Trailhead.alerts
-rm ~/Library/LaunchAgents/io.github.eds_austin.Trailhead.alerts.plist
+<pre><code class="language-bash">launchctl bootout gui/$(id -u)/com.ericstager.Trailhead.alerts
+rm ~/Library/LaunchAgents/com.ericstager.Trailhead.alerts.plist
 </code></pre>
 <h3>Check alerts on a schedule (Linux)</h3>
 <p>This sets up a systemd timer that runs the check every 15 minutes on weekdays.</p>
@@ -2592,7 +2592,7 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak run io.github.eds_austin.Trailhead --check-alerts --market-hours
+ExecStart=/usr/bin/flatpak run com.ericstager.Trailhead --check-alerts --market-hours
 TimeoutStartSec=5min
 EOF
 </code></pre>
@@ -2648,7 +2648,7 @@ systemctl --user enable --now trailhead-alerts.timer
 </tr>
 <tr>
 <td>The Linux Flatpak</td>
-<td><code>~/.var/app/io.github.eds_austin.Trailhead/data/Trailhead/</code></td>
+<td><code>~/.var/app/com.ericstager.Trailhead/data/Trailhead/</code></td>
 <td>Managed by Flatpak</td>
 </tr>
 <tr>
@@ -2823,7 +2823,7 @@ with a sell date and exit price becomes a buy and a sale of all its shares.</p>
 </tbody>
 </table>
 </section>
-<footer>Trailhead 0.1.4 · Set in Inter and JetBrains Mono (SIL Open Font License) · Icons from Lucide (ISC).
+<footer>Trailhead 0.1.6 · Set in Inter and JetBrains Mono (SIL Open Font License) · Icons from Lucide (ISC).
 </footer>
 </main>
 </div>
