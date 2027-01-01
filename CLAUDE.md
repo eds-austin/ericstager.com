@@ -9,7 +9,8 @@ The public website for Trailhead, DiscProof and Pipit: plain HTML and one styles
 
 - Describe only what people can get today. When a PR announces a release, say in the PR to merge it after the
   release is published. An app with no release keeps its "In development" badge.
-- The repo is public too. Screenshots use sample data, and the only contact address is feedback@ericstager.com.
+- The repo is public too. Screenshots use sample data, and the only contact addresses are bugs@ericstager.com
+  for bug reports and feedback@ericstager.com for everything else.
 
 ## Making a change
 
