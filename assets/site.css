@@ -209,6 +209,7 @@ figcaption { margin-top: var(--s2); font-size: var(--size-small); color: var(--t
 .dl .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 .dl h3 { display: flex; align-items: center; gap: var(--s2); }
 .dl p { color: var(--text-muted); font-size: var(--size-small); flex-grow: 1; }
+.dl p:has(+ p) { flex-grow: 0; }
 .dl.primary { border-color: rgba(76, 154, 255, 0.5); }
 pre {
   margin: 0; padding: var(--s3); overflow-x: auto;
@@ -216,10 +217,21 @@ pre {
   font: 400 var(--size-small)/1.6 var(--font-num); color: var(--text);
 }
 pre .c { color: var(--text-faint); }
+.dl, .page-head { scroll-margin-top: calc(var(--header-h) + var(--s4)); }
+
+/* download pages */
+.page-head { padding: var(--section-gap) 0 var(--s10); display: flex; flex-direction: column; gap: var(--s4); }
+.checksums, .source { display: flex; flex-direction: column; gap: var(--s4); }
+.source .btn { align-self: flex-start; }
+.checksums dl { margin: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.checksums dt { font-size: var(--size-small); font-weight: 500; overflow-wrap: anywhere; }
+.checksums dd { margin: 0; font: 400 var(--size-small)/1.6 var(--font-num); color: var(--text-muted); overflow-wrap: anywhere; }
 
 .note { display: flex; gap: var(--s3); padding: var(--s4); align-items: flex-start; }
 .note .i { color: var(--info); margin-top: 3px; }
 .note p { color: var(--text-muted); font-size: var(--size-small); }
+.note p + p { margin-top: var(--s2); }
+.note code { overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------------------ footer */
 .site-footer { border-top: 1px solid var(--border); padding: var(--s8) 0 var(--s10); color: var(--text-faint); font-size: var(--size-small); }

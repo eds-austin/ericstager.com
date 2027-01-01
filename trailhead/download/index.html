@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Trailhead</title>
+<meta name="description" content="Trailhead for Linux, Windows and macOS, free to download and use, for good.">
+<meta property="og:title" content="Download Trailhead">
+<meta property="og:description" content="Trailhead for Linux, Windows and macOS, free to download and use, for good.">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="../../assets/img/trailhead.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <span class="brand-dots" aria-hidden="true"><span style="background:var(--accent)"></span><span style="background:var(--positive)"></span><span style="background:var(--info)"></span></span>
+      Eric Stager
+    </a>
+    <nav class="site-nav" aria-label="Apps">
+      <a href="../../trailhead/" aria-current="page"><img src="../../assets/img/trailhead.svg" alt=""><span class="label">Trailhead</span></a>
+      <a href="../../discproof/"><img src="../../assets/img/discproof.svg" alt=""><span class="label">DiscProof</span></a>
+      <a href="../../pipit/"><img src="../../assets/img/pipit.svg" alt=""><span class="label">Pipit</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="lockup"><img src="../../assets/img/trailhead.svg" alt=""><h1>Download Trailhead</h1></div>
+      <div class="badges"><span class="badge badge-accent">Version 0.1.6</span><span class="badge badge-neutral">January 1, 2027</span><span class="badge badge-positive">Free</span></div>
+      <p class="muted">Trailhead for Linux, Windows and macOS, free to download and use, for good. New to it? See <a href="../">what Trailhead does</a> or read the <a href="../guide/">user guide</a>.</p>
+    </section>
+
+    <section id="install">
+      <div class="section-head"><span class="overline">Install</span><h2>Choose your system</h2></div>
+      <div class="downloads">
+        <div class="card dl primary" id="linux">
+          <div class="top"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>Linux</h3><span class="badge badge-accent">Flatpak</span></div>
+          <p>For Fedora and other distributions, tested on KDE Plasma. Open the downloaded file in Discover or GNOME Software, or run this in the folder you saved it to:</p>
+          <pre>flatpak install --user \
+  ./trailhead-0.1.6.flatpak</pre>
+          <p>The KDE runtime it needs comes from Flathub, which most distributions already have set up.</p>
+          <a class="btn btn-primary" href="https://github.com/eds-austin/trailhead/releases/download/v0.1.6/trailhead-0.1.6.flatpak"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg> Download for Linux · 200 MB</a>
+        </div>
+        <div class="card dl primary" id="windows">
+          <div class="top"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>Windows</h3><span class="badge badge-accent">Installer</span></div>
+          <p>For Windows 10 and 11, 64-bit. Open the downloaded file and follow the installer. It installs for your user, with no administrator prompt, and adds Trailhead to the Start menu.</p>
+          <p>The installer isn't signed yet, so Windows says “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+          <a class="btn btn-primary" href="https://github.com/eds-austin/trailhead/releases/download/v0.1.6/trailhead-0.1.6-setup.exe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg> Download for Windows · 67 MB</a>
+        </div>
+        <div class="card dl primary" id="mac">
+          <div class="top"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>macOS</h3><span class="badge badge-accent">Disk image</span></div>
+          <p>For Macs with Apple silicon (M1 or later) and macOS 14 Sonoma or later. Open the downloaded file and drag Trailhead into Applications.</p>
+          <p>The app isn't notarized by Apple yet, so macOS won't open it the first time. Click <strong>Done</strong>, then open <strong>System Settings</strong> ▸ <strong>Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> next to the message about Trailhead.</p>
+          <a class="btn btn-primary" href="https://github.com/eds-austin/trailhead/releases/download/v0.1.6/trailhead-0.1.6-macos-arm64.dmg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg> Download for Mac · 79 MB</a>
+        </div>
+      </div>
+      <div class="card note" style="margin-top: var(--s4)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><div><p><strong>Updating from 0.1.5 or earlier on Linux?</strong> This version has a new app ID, so it installs beside the old one. Close the old Trailhead, then install and open this one: it copies your portfolios and settings across. Once you see them, remove the old version with <code>flatpak uninstall io.github.eds_austin.Trailhead</code>. If you run alert checks on a schedule, change the app ID in that command to <code>com.ericstager.Trailhead</code>.</p>
+        <p>On Windows and macOS, install this version over the old one. Your data stays where it is. All changes are in the <a href="https://github.com/eds-austin/trailhead/releases">release notes</a>.</p></div></div>
+    </section>
+
+    <section id="checksums">
+      <div class="section-head"><span class="overline">Checksums</span><h2>Check your download</h2>
+        <p>Optional. To confirm that a file arrived complete and unchanged, work out its SHA-256 checksum and compare it with the one here.</p></div>
+      <div class="card card-pad checksums">
+        <pre><span class="c"># Linux</span>
+sha256sum trailhead-0.1.6.flatpak
+<span class="c"># Windows, in PowerShell (shows it in capitals)</span>
+Get-FileHash trailhead-0.1.6-setup.exe
+<span class="c"># macOS</span>
+shasum -a 256 trailhead-0.1.6-macos-arm64.dmg</pre>
+        <dl>
+          <div><dt>trailhead-0.1.6.flatpak <span class="faint">· 200 MB</span></dt><dd>8166c45ebf99ac30807780c1b5f0079988979b768979af6666f368c2786035b3</dd></div>
+          <div><dt>trailhead-0.1.6-setup.exe <span class="faint">· 67 MB</span></dt><dd>ef8a7578083ea075f5710ee6c9cb6c74de00902752ae883d9981f0dccfeda7a0</dd></div>
+          <div><dt>trailhead-0.1.6-macos-arm64.dmg <span class="faint">· 79 MB</span></dt><dd>bb405dcf04a56485725d5dcbbaf9c63a9c3d4b47d3a38d7c20ab5c0df33e0c16</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="section-head"><span class="overline">Source code</span><h2>Read it or build it yourself</h2>
+        <p>Trailhead is open source under the GPL-3.0 license. The <a href="https://github.com/eds-austin/trailhead#readme">README</a> has the build steps.</p></div>
+      <div class="card card-pad source">
+        <pre>git clone https://github.com/eds-austin/trailhead.git</pre>
+        <a class="btn btn-secondary" href="https://github.com/eds-austin/trailhead/archive/refs/tags/v0.1.6.tar.gz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Download the 0.1.6 source</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Eric Stager · Niche software for particular people.</p>
+    <nav aria-label="Footer">
+      <a href="../../">Home</a>
+      <a href="../../trailhead/">Trailhead</a>
+      <a href="../../discproof/">DiscProof</a>
+      <a href="../../pipit/">Pipit</a>
+      <a href="mailto:feedback@ericstager.com">Feedback</a>
+    </nav>
+    <p class="faint">Set in Inter and JetBrains Mono (SIL Open Font License). Icons from Lucide (ISC).
+      KDE® and Plasma® are trademarks of KDE e.V.; Linux® is a trademark of Linus Torvalds. Not affiliated with either.</p>
+  </div>
+</footer>
+</body>
+</html>
