@@ -59,8 +59,79 @@
           <a class="btn btn-primary" href="https://github.com/eds-austin/trailhead/releases/download/v0.1.6/trailhead-0.1.6-macos-arm64.dmg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg> Download for Mac · 79 MB</a>
         </div>
       </div>
-      <div class="card note" style="margin-top: var(--s4)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><div><p><strong>Updating from 0.1.5 or earlier on Linux?</strong> This version has a new app ID, so it installs beside the old one. Close the old Trailhead, then install and open this one: it copies your portfolios and settings across. Once you see them, remove the old version with <code>flatpak uninstall io.github.eds_austin.Trailhead</code>. If you run alert checks on a schedule, change the app ID in that command to <code>com.ericstager.Trailhead</code>.</p>
-        <p>On Windows and macOS, install this version over the old one. Your data stays where it is. All changes are in the <a href="https://github.com/eds-austin/trailhead/releases">release notes</a>.</p></div></div>
+      <div class="card note" id="updating" style="margin-top: var(--s4)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><div><p><strong>Updating from 0.1.5 or earlier on Linux?</strong> This version has a new app ID, so it installs beside the old one. Close the old Trailhead, then install and open this one: it copies your portfolios and settings across. Once you see them, remove the old version with <code>flatpak uninstall io.github.eds_austin.Trailhead</code>. If you run alert checks on a schedule, change the app ID in that command to <code>com.ericstager.Trailhead</code>.</p>
+        <p>On Windows and macOS, install this version over the old one. Your data stays where it is. All changes are in the <a href="#changes">release notes</a>.</p></div></div>
+    </section>
+
+    <section id="changes">
+      <div class="section-head"><span class="overline">Release notes</span><h2>What changed in each version</h2></div>
+      <div class="card card-pad changes">
+        <details open>
+          <summary><strong>0.1.6</strong> <span class="faint">· January 1, 2027</span></summary>
+          <p>A new app ID, and bug reports by email.</p>
+          <ul>
+            <li>Linux: this version installs beside the old one and copies your portfolios and settings across. Follow <a href="#updating">the steps above</a> to finish the update</li>
+            <li>Windows and macOS: install this version over the old one, as usual. Your data stays where it is</li>
+            <li>Report a bug now starts an email to <a href="mailto:bugs@ericstager.com">bugs@ericstager.com</a> with your version and system filled in, so you don't need a GitHub account</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.5</strong> <span class="faint">· December 23, 2026</span></summary>
+          <p>Corrected closing prices, and Discord alerts that no longer get lost.</p>
+          <ul>
+            <li>A day whose last price refresh came before the market closed kept that mid-day price as its close; the next refresh now corrects it. The first refresh after updating also corrects the prices already stored, so it takes longer, and suggested sales and stop raises may change</li>
+            <li>An alert that can't reach Discord is sent at a later check, for up to 7 days</li>
+            <li>Portfolios with short positions can be exported and imported as JSON; export them again if you have an older file</li>
+            <li>This version updates your database, and older versions can't open it afterwards. To be able to go back, make a backup with File ▸ Backup now before updating</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.4</strong> <span class="faint">· December 20, 2026</span></summary>
+          <p>A fuller demo to try, and tidier dialogs.</p>
+          <ul>
+            <li>The demo's Swing trades portfolio holds 13 open positions across all its strategies and time frames, some winning, some flat and one near its stop, with a $125,000 max amount</li>
+            <li>Field labels line up across each dialog's sections, in the trade, holding, cash account, dividend and settings dialogs</li>
+            <li>The Cash Account column is wider, so account names aren't cut off</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.3</strong> <span class="faint">· December 8, 2026</span></summary>
+          <p>Trailhead now runs on Macs.</p>
+          <ul>
+            <li>A disk image for Macs with Apple silicon (M1 or later) and macOS 14 Sonoma or later: open it and drag Trailhead into Applications</li>
+            <li>On a Mac, shortcuts use ⌘ Command, refresh is also ⌘R, delete trade is also ⌘⌫, and Settings and Quit are in the Trailhead menu</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.2</strong> <span class="faint">· December 8, 2026</span></summary>
+          <p>An 18-week moving average on each position's chart, and a quicker way to report a bug.</p>
+          <ul>
+            <li>The chart in the detail pane shows the 18-week moving average as a green step beside the 18-day one, and the readout above it gives both values</li>
+            <li>Help ▸ Report a bug… opens the bug form on GitHub with your Trailhead version and system filled in; you see the whole form before sending it</li>
+            <li>On Windows, the file properties of Trailhead.exe and the installer show the app's name and version</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.1</strong> <span class="faint">· December 5, 2026</span></summary>
+          <p>Trailhead now runs on Windows.</p>
+          <ul>
+            <li>A Windows 10 and 11 installer: installs for your user with no administrator prompt, adds Trailhead to the Start menu, and uninstalls without touching your portfolios</li>
+            <li>Notifications show the Trailhead icon</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.0</strong> <span class="faint">· December 5, 2026</span></summary>
+          <p>The first release of Trailhead.</p>
+          <ul>
+            <li>Stock Trading portfolios measured in R multiples, with an exit ladder per lot, position sizing from your risk per trade, and open risk</li>
+            <li>Long and short positions, with stops, targets and trades on each position's chart</li>
+            <li>Statistics and a Performance view by strategy, time frame, exit plan or direction</li>
+            <li>Long-term Holdings with dividends and yield on cost, and Cash portfolios with interest</li>
+            <li>A Dashboard across all portfolios, alerts on the desktop or in Discord, automatic backups, and profiles</li>
+            <li>A demo with made-up portfolios to try first, and a user guide on the website</li>
+          </ul>
+        </details>
+      </div>
     </section>
 
     <section id="checksums">
@@ -83,10 +154,30 @@ shasum -a 256 trailhead-0.1.6-macos-arm64.dmg</pre>
 
     <section id="source">
       <div class="section-head"><span class="overline">Source code</span><h2>Read it or build it yourself</h2>
-        <p>Trailhead is open source under the GPL-3.0 license. The <a href="https://github.com/eds-austin/trailhead#readme">README</a> has the build steps.</p></div>
+        <p>Trailhead is open source under the GPL-3.0 license. Get the code with Git, then run the script for your system in the folder it creates.</p></div>
       <div class="card card-pad source">
-        <pre>git clone https://github.com/eds-austin/trailhead.git</pre>
+        <pre>git clone https://github.com/eds-austin/trailhead.git
+cd trailhead</pre>
         <a class="btn btn-secondary" href="https://github.com/eds-austin/trailhead/archive/refs/tags/v0.1.6.tar.gz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Download the 0.1.6 source</a>
+      </div>
+      <div class="card card-pad builds">
+        <div>
+          <h3>Linux: Flatpak</h3>
+          <p>Needs <code>flatpak</code>. The first build downloads a few GB of KDE tools from Flathub. This builds Trailhead and installs it for your user; leave out <code>--install</code> to only make the file, in <code>dist/flatpak</code>.</p>
+          <pre>scripts/build-flatpak.sh --install</pre>
+        </div>
+        <div>
+          <h3>Windows: installer</h3>
+          <p>Needs <a href="https://docs.astral.sh/uv/">uv</a> and Inno Setup 6. In PowerShell, the first line installs Inno Setup and the second makes the installer, in <code>dist</code>.</p>
+          <pre>winget install JRSoftware.InnoSetup
+powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1</pre>
+        </div>
+        <div>
+          <h3>macOS: disk image</h3>
+          <p>Needs a Mac with Apple silicon and <a href="https://docs.astral.sh/uv/">uv</a>. The first line installs Apple's command line tools and the second makes the app and its disk image, in <code>dist</code>.</p>
+          <pre>xcode-select --install
+scripts/build-macos.sh</pre>
+        </div>
       </div>
     </section>
   </div>

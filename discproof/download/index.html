@@ -61,8 +61,37 @@
           <a class="btn btn-secondary" href="https://github.com/DiscProof/discproof/releases/download/v0.1.1/discproof-0.1.1.flatpak"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg> Download the Flatpak · 176 MB</a>
         </div>
       </div>
-      <div class="card note" style="margin-top: var(--s4)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><div><p><strong>Updating the Flatpak from 0.1.0?</strong> This version has a new app ID, so it installs beside the old one. Your settings and drive setup carry over. Remove the old version with <code>flatpak uninstall io.github.discproof.DiscProof</code>.</p>
-        <p>For the RPM and .deb, install this version over the old one. All changes are in the <a href="https://github.com/DiscProof/discproof/releases">release notes</a>.</p></div></div>
+      <div class="card note" id="updating" style="margin-top: var(--s4)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><div><p><strong>Updating the Flatpak from 0.1.0?</strong> This version has a new app ID, so it installs beside the old one. Your settings and drive setup carry over. Remove the old version with <code>flatpak uninstall io.github.discproof.DiscProof</code>.</p>
+        <p>For the RPM and .deb, install this version over the old one. All changes are in the <a href="#changes">release notes</a>.</p></div></div>
+    </section>
+
+    <section id="changes">
+      <div class="section-head"><span class="overline">Release notes</span><h2>What changed in each version</h2></div>
+      <div class="card card-pad changes">
+        <details open>
+          <summary><strong>0.1.1</strong> <span class="faint">· January 1, 2027</span></summary>
+          <p>A new app ID, bug reports by email, and a clearer keyboard focus.</p>
+          <ul>
+            <li>Flatpak: this version installs beside the old one. Your settings and drive setup carry over. Follow <a href="#updating">the step above</a> to remove the old version</li>
+            <li>RPM and .deb: install this version over the old one, as usual</li>
+            <li>A Report a bug button in the header starts an email to <a href="mailto:bugs@ericstager.com">bugs@ericstager.com</a> with your version and system filled in</li>
+            <li>When you move around with the keyboard, the focus ring shows clearly on the main buttons, ticked boxes and switches, and stays when you come back to the window</li>
+          </ul>
+        </details>
+        <details>
+          <summary><strong>0.1.0</strong> <span class="faint">· December 4, 2026</span></summary>
+          <p>The first release of DiscProof.</p>
+          <ul>
+            <li>Secure, Paranoid and Burst rip modes: sectors are read until two reads agree, and damaged sectors are re-read</li>
+            <li>Drive setup measures the read offset, the audio cache and whether C2 error pointers can be trusted</li>
+            <li>Every track is checked against AccurateRip (v1 and v2), including other pressings of the same album</li>
+            <li>Album details and cover art from MusicBrainz, the Cover Art Archive and Discogs, with a choice between releases</li>
+            <li>Tagged FLAC files with embedded cover art and ReplayGain, a CUE sheet and a checksummed rip log, in Plex-friendly folders</li>
+            <li>A user guide, opened from the app with F1</li>
+            <li>Packages for Fedora (RPM), Debian 13 and Ubuntu 25.04 or later (.deb), and a Flatpak for other distributions</li>
+          </ul>
+        </details>
+      </div>
     </section>
 
     <section id="checksums">
@@ -82,10 +111,29 @@ sha256sum discproof*</pre>
 
     <section id="source">
       <div class="section-head"><span class="overline">Source code</span><h2>Read it or build it yourself</h2>
-        <p>DiscProof is open source under the GPL-3.0 license. The <a href="https://github.com/DiscProof/discproof#readme">README</a> has the build steps.</p></div>
+        <p>DiscProof is open source under the GPL-3.0 license. Get the code with Git, then run the script for your system in the folder it creates. The RPM and .deb scripts need the Git copy, not the downloaded source file.</p></div>
       <div class="card card-pad source">
-        <pre>git clone https://github.com/DiscProof/discproof.git</pre>
+        <pre>git clone https://github.com/DiscProof/discproof.git
+cd discproof</pre>
         <a class="btn btn-secondary" href="https://github.com/DiscProof/discproof/archive/refs/tags/v0.1.1.tar.gz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Download the 0.1.1 source</a>
+      </div>
+      <div class="card card-pad builds">
+        <div>
+          <h3>Fedora: RPM</h3>
+          <p>The first line installs the build tools. The script then stops with “Missing build dependencies” and prints a <code>sudo dnf builddep</code> command: run that, then the script again. Expect this twice on a new system. The RPM is saved in <code>dist/rpm/RPMS/noarch</code>.</p>
+          <pre>sudo dnf install rpm-build pyproject-rpm-macros python3-devel
+scripts/build-rpm.sh</pre>
+        </div>
+        <div>
+          <h3>Debian and Ubuntu: .deb</h3>
+          <p>Needs <code>podman</code>. It builds the package in a Debian 13 container and checks that it installs and starts in another. The .deb is saved in <code>dist/deb</code>.</p>
+          <pre>scripts/build-deb.sh</pre>
+        </div>
+        <div>
+          <h3>Other Linux: Flatpak</h3>
+          <p>Needs <code>flatpak</code>. The first build downloads a few GB of KDE tools from Flathub. This builds DiscProof and installs it for your user; leave out <code>--install</code> to only make the file, in <code>dist/flatpak</code>.</p>
+          <pre>scripts/build-flatpak.sh --install</pre>
+        </div>
       </div>
     </section>
   </div>
