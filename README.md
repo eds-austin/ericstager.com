@@ -44,7 +44,7 @@ like the real site through the little server.)
 - A user guide: build it in the app's repo with `tools/build_manual.py`, then here run, for example,
   `python3 tools/install_guide.py discproof ~/Projects/discproof/build/discproof-manual.html`. It copies the
   manual to `discproof/guide/` and adds a "DiscProof website" link at the top of its contents.
-- A new release: update the version, date, file links, sizes, checksums and update notes in `<app>/download/index.html`,
+- A new release: update the version, date, file links, sizes, checksums, update notes and release notes in `<app>/download/index.html`,
   and the version badges on the app's page and the home page. Publish the release first: the links name its files.
 - An app's first release: copy another app's `download/` page, and replace the "Coming soon" card on its page with
   cards that link there.
