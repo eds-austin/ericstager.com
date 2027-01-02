@@ -29,10 +29,12 @@ The written content of the pages and the screenshots in assets/img/*.webp are no
 License above. You may link to the pages and quote short passages with credit; any other reuse needs
 permission.
 
-Two exceptions are licensed through the apps' own source repositories rather than here:
+Three exceptions are licensed through the apps' own source repositories rather than here:
 
 - The Trailhead user guide (trailhead/guide/) is part of Trailhead and is licensed with it under the
   GNU General Public License v3.0 or later: https://github.com/eds-austin/trailhead
+- The software centre screenshots (assets/store/) come from the apps' repositories and are licensed with
+  each app.
 - The app logos (assets/img/*.svg) are the apps' icons, licensed with each app: Trailhead and DiscProof
   under GPL-3.0, Pipit under Apache-2.0. The names Trailhead, DiscProof and Pipit and their logos
   identify those projects; please don't use them in a way that suggests a different project is them
